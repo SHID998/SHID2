@@ -1,4 +1,232 @@
 /* ==========================================================================
+   FORSKO UNIVERSAL THEME ENGINE + FLOATING LIQUID GLASS NAVBAR
+   ========================================================================== */
+
+/* 1. Default Theme (Ocean Blue - Current Forsko Theme) */
+:root,
+html[data-theme="ocean-blue"] {
+  --fk-bg: #0b1120;
+  --fk-bg-gradient: radial-gradient(circle at top center, #1e293b 0%, #0b1120 75%);
+  --fk-accent: #3b82f6;
+  --fk-accent-2: #38bdf8;
+  --fk-accent-hover: #2563eb;
+  --fk-accent-rgb: 59, 130, 246;
+  --fk-accent2-rgb: 56, 189, 248;
+}
+
+/* 2. Avengers: Doomsday Theme (Doctor Doom Arcane Green & Obsidian) */
+html[data-theme="doomsday"] {
+  --fk-bg: #050b07;
+  --fk-bg-gradient: radial-gradient(circle at top center, #123320 0%, #07140d 45%, #050b07 80%);
+  --fk-accent: #15803d;
+  --fk-accent-2: #22c55e;
+  --fk-accent-hover: #166534;
+  --fk-accent-rgb: 22, 163, 74;
+  --fk-accent2-rgb: 74, 222, 128;
+}
+
+/* 3. Cosmic / Secret Wars (Royal Purple) */
+html[data-theme="royal-purple"] {
+  --fk-bg: #0c0a1a;
+  --fk-bg-gradient: radial-gradient(circle at top center, #231942 0%, #0c0a1a 75%);
+  --fk-accent: #8b5cf6;
+  --fk-accent-2: #c084fc;
+  --fk-accent-hover: #7c3aed;
+  --fk-accent-rgb: 139, 92, 246;
+  --fk-accent2-rgb: 192, 132, 252;
+}
+
+/* 4. Emerald Matrix Theme */
+html[data-theme="emerald"] {
+  --fk-bg: #061410;
+  --fk-bg-gradient: radial-gradient(circle at top center, #0d2b22 0%, #061410 75%);
+  --fk-accent: #10b981;
+  --fk-accent-2: #34d399;
+  --fk-accent-hover: #059669;
+  --fk-accent-rgb: 16, 185, 129;
+  --fk-accent2-rgb: 52, 211, 153;
+}
+
+/* 5. Crimson / Scarlet Theme */
+html[data-theme="crimson"] {
+  --fk-bg: #14090e;
+  --fk-bg-gradient: radial-gradient(circle at top center, #2d121d 0%, #14090e 75%);
+  --fk-accent: #f43f5e;
+  --fk-accent-2: #fb7185;
+  --fk-accent-hover: #e11d48;
+  --fk-accent-rgb: 244, 63, 94;
+  --fk-accent2-rgb: 251, 113, 133;
+}
+
+/* 6. Festive / Exam Gold Theme */
+html[data-theme="amber"] {
+  --fk-bg: #120e07;
+  --fk-bg-gradient: radial-gradient(circle at top center, #2c200d 0%, #120e07 75%);
+  --fk-accent: #f59e0b;
+  --fk-accent-2: #fbbf24;
+  --fk-accent-hover: #d97706;
+  --fk-accent-rgb: 245, 158, 11;
+  --fk-accent2-rgb: 251, 191, 36;
+}
+
+/* 7. Cyber Neon Teal */
+html[data-theme="cyber-teal"] {
+  --fk-bg: #061318;
+  --fk-bg-gradient: radial-gradient(circle at top center, #0c2b36 0%, #061318 75%);
+  --fk-accent: #06b6d4;
+  --fk-accent-2: #22d3ee;
+  --fk-accent-hover: #0891b2;
+  --fk-accent-rgb: 6, 182, 212;
+  --fk-accent2-rgb: 34, 211, 238;
+}
+
+/* ==========================================================================
+   UNIVERSAL THEME OVERRIDES (Jab theme != ocean-blue)
+   ========================================================================== */
+html[data-theme]:not([data-theme="ocean-blue"]) body {
+  background-color: var(--fk-bg) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .hero,
+html[data-theme]:not([data-theme="ocean-blue"]) .page-hero {
+  background: var(--fk-bg-gradient) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .updates-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .stats-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .about-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .contribute-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .calc-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .search-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .exam-countdown,
+html[data-theme]:not([data-theme="ocean-blue"]) .team-section-saas,
+html[data-theme]:not([data-theme="ocean-blue"]) .subjects-section,
+html[data-theme]:not([data-theme="ocean-blue"]) .footer {
+  background-color: var(--fk-bg) !important;
+}
+
+/* Ambient Auroras & Glowing Blobs */
+html[data-theme]:not([data-theme="ocean-blue"]) .hero-aurora-bg,
+html[data-theme]:not([data-theme="ocean-blue"]) .aurora-bg,
+html[data-theme]:not([data-theme="ocean-blue"]) .team-aurora-bg {
+  background: linear-gradient(135deg, rgba(var(--fk-accent-rgb), 0.16) 0%, transparent 55%, rgba(var(--fk-accent2-rgb), 0.12) 100%) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .blob-left,
+html[data-theme]:not([data-theme="ocean-blue"]) .blob-right,
+html[data-theme]:not([data-theme="ocean-blue"]) .blob-1,
+html[data-theme]:not([data-theme="ocean-blue"]) .blob-2,
+html[data-theme]:not([data-theme="ocean-blue"]) .hero-glow,
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-ambient-glow,
+html[data-theme]:not([data-theme="ocean-blue"]) .stats-ambient-glow,
+html[data-theme]:not([data-theme="ocean-blue"]) .about-ambient-glow {
+  background: radial-gradient(circle, rgba(var(--fk-accent2-rgb), 0.24) 0%, transparent 70%) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .pulse-dot,
+html[data-theme]:not([data-theme="ocean-blue"]) .dot-core {
+  background-color: var(--fk-accent-2) !important;
+  box-shadow: 0 0 10px var(--fk-accent-2) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .pulse-ring,
+html[data-theme]:not([data-theme="ocean-blue"]) .dot-ring {
+  border-color: var(--fk-accent-2) !important;
+}
+
+/* Gradient Headings & Highlighted Words */
+html[data-theme]:not([data-theme="ocean-blue"]) .title-gradient,
+html[data-theme]:not([data-theme="ocean-blue"]) .highlight {
+  background: linear-gradient(135deg, var(--fk-accent-2) 0%, var(--fk-accent) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Doomsday Special Metallic-Arcane Title Glow */
+html[data-theme="doomsday"] .title-gradient,
+html[data-theme="doomsday"] .highlight {
+  background: linear-gradient(135deg, #bbf7d0 0%, #4ade80 48%, #16a34a 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 18px rgba(34, 197, 94, 0.3));
+}
+
+/* Badges & Pills */
+html[data-theme]:not([data-theme="ocean-blue"]) .hero-badge,
+html[data-theme]:not([data-theme="ocean-blue"]) .header-pill-badge,
+html[data-theme]:not([data-theme="ocean-blue"]) .section-badge,
+html[data-theme]:not([data-theme="ocean-blue"]) .sub-badge,
+html[data-theme]:not([data-theme="ocean-blue"]) .subject-tag,
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-badge,
+html[data-theme]:not([data-theme="ocean-blue"]) .countdown-main-badge {
+  background: rgba(var(--fk-accent-rgb), 0.14) !important;
+  border-color: rgba(var(--fk-accent-rgb), 0.38) !important;
+  color: var(--fk-accent-2) !important;
+}
+
+/* Primary Buttons (Paid VIP & WhatsApp buttons untouched) */
+html[data-theme]:not([data-theme="ocean-blue"]) .btn-primary,
+html[data-theme]:not([data-theme="ocean-blue"]) .hero-btn-primary,
+html[data-theme]:not([data-theme="ocean-blue"]) .search-button,
+html[data-theme]:not([data-theme="ocean-blue"]) .btn-update-open,
+html[data-theme]:not([data-theme="ocean-blue"]) .submit-btn,
+html[data-theme]:not([data-theme="ocean-blue"]) .map-btn,
+html[data-theme]:not([data-theme="ocean-blue"]) .btn-primary-saas,
+html[data-theme]:not([data-theme="ocean-blue"]) .fab-main-btn,
+html[data-theme]:not([data-theme="ocean-blue"]) .subject-card:not(.subject-card-paid) .pdf-btn {
+  background: linear-gradient(135deg, var(--fk-accent-2) 0%, var(--fk-accent) 100%) !important;
+  box-shadow: 0 4px 18px rgba(var(--fk-accent-rgb), 0.4) !important;
+}
+
+/* Icons & Card Text Accents */
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-icon-wrapper,
+html[data-theme]:not([data-theme="ocean-blue"]) .stat-icon-wrapper,
+html[data-theme]:not([data-theme="ocean-blue"]) .info-icon-box,
+html[data-theme]:not([data-theme="ocean-blue"]) .subject-icon {
+  background-color: rgba(var(--fk-accent-rgb), 0.15) !important;
+  color: var(--fk-accent-2) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-card-footer,
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-arrow,
+html[data-theme]:not([data-theme="ocean-blue"]) .rotator-item.active {
+  color: var(--fk-accent-2) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-card:hover .bento-icon-wrapper,
+html[data-theme]:not([data-theme="ocean-blue"]) .stat-card:hover .stat-icon-wrapper,
+html[data-theme]:not([data-theme="ocean-blue"]) .info-card:hover .info-icon-box {
+  background-color: var(--fk-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Card Hover Glows (Paid cards untouched) */
+html[data-theme]:not([data-theme="ocean-blue"]) .bento-card:hover,
+html[data-theme]:not([data-theme="ocean-blue"]) .update-card:hover,
+html[data-theme]:not([data-theme="ocean-blue"]) .stat-card:hover,
+html[data-theme]:not([data-theme="ocean-blue"]) .info-card:hover,
+html[data-theme]:not([data-theme="ocean-blue"]) .value-card:hover,
+html[data-theme]:not([data-theme="ocean-blue"]) .countdown-card:hover,
+html[data-theme]:not([data-theme="ocean-blue"]) .team-card-saas:hover,
+html[data-theme]:not([data-theme="ocean-blue"]) .subject-card:not(.subject-card-paid):hover {
+  border-color: rgba(var(--fk-accent-rgb), 0.55) !important;
+  box-shadow: 0 18px 40px -5px rgba(0, 0, 0, 0.55), 0 0 30px rgba(var(--fk-accent-rgb), 0.3) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .divider-line,
+html[data-theme]:not([data-theme="ocean-blue"]) .section-divider {
+  background: linear-gradient(90deg, transparent, rgba(var(--fk-accent-rgb), 0.45), transparent) !important;
+}
+
+html[data-theme]:not([data-theme="ocean-blue"]) .divider-node {
+  background: var(--fk-accent-2) !important;
+  box-shadow: 0 0 18px var(--fk-accent) !important;
+}
+
+/* ==========================================================================
    FORSKO UNIVERSAL FLOATING LIQUID GLASS NAVBAR
    ========================================================================== */
 
@@ -52,7 +280,7 @@ header.navbar.fors-u-nav .nav-container {
   justify-content: space-between !important;
 }
 
-/* Layer 1: Transparent Liquid Glass Surface */
+/* Layer 1: Transparent Liquid Glass Surface (Auto syncs with active theme!) */
 .fors-u-nav .nav-container::before {
   content: "";
   position: absolute;
@@ -64,20 +292,20 @@ header.navbar.fors-u-nav .nav-container {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.09) 0%,
-    rgba(56, 189, 248, 0.08) 38%,
+    rgba(var(--fk-accent2-rgb), 0.09) 38%,
     rgba(15, 23, 42, 0.28) 72%,
-    rgba(59, 130, 246, 0.10) 100%
+    rgba(var(--fk-accent-rgb), 0.11) 100%
   );
   -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.12);
   backdrop-filter: blur(22px) saturate(195%) brightness(1.12);
 
-  border: 1px solid rgba(147, 197, 253, 0.34);
+  border: 1px solid rgba(var(--fk-accent2-rgb), 0.36);
 
   box-shadow:
     0 12px 32px rgba(0, 0, 0, 0.35),
-    0 0 24px rgba(59, 130, 246, 0.18),
+    0 0 24px rgba(var(--fk-accent-rgb), 0.2),
     inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
-    inset 0 -2px 10px rgba(56, 189, 248, 0.22),
+    inset 0 -2px 10px rgba(var(--fk-accent2-rgb), 0.22),
     inset 0 0 20px rgba(255, 255, 255, 0.04);
 
   transition: all 0.3s ease;
@@ -87,20 +315,20 @@ header.navbar.fors-u-nav .nav-container {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.10) 0%,
-    rgba(56, 189, 248, 0.10) 38%,
+    rgba(var(--fk-accent2-rgb), 0.11) 38%,
     rgba(11, 17, 32, 0.45) 72%,
-    rgba(59, 130, 246, 0.13) 100%
+    rgba(var(--fk-accent-rgb), 0.14) 100%
   );
-  border-color: rgba(96, 165, 250, 0.48);
+  border-color: rgba(var(--fk-accent2-rgb), 0.5);
   box-shadow:
     0 16px 40px rgba(0, 0, 0, 0.5),
-    0 0 32px rgba(59, 130, 246, 0.28),
+    0 0 32px rgba(var(--fk-accent-rgb), 0.28),
     inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5),
-    inset 0 -2px 12px rgba(56, 189, 248, 0.28);
+    inset 0 -2px 12px rgba(var(--fk-accent2-rgb), 0.28);
 }
 
 .fors-u-nav .nav-container:hover::before {
-  border-color: rgba(125, 211, 252, 0.55);
+  border-color: rgba(var(--fk-accent2-rgb), 0.62);
 }
 
 /* Layer 2: Flowing Glass Reflection Sweep */
@@ -115,7 +343,7 @@ header.navbar.fors-u-nav .nav-container {
     115deg,
     transparent 34%,
     rgba(255, 255, 255, 0.16) 47%,
-    rgba(56, 189, 248, 0.18) 52%,
+    rgba(var(--fk-accent2-rgb), 0.18) 52%,
     transparent 66%
   );
   background-size: 240% 100%;
@@ -185,8 +413,8 @@ header.navbar.fors-u-nav .nav-container {
     width: 0%;
     height: 2px !important;
     border-radius: 999px;
-    background: linear-gradient(90deg, #38bdf8, #3b82f6) !important;
-    box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    background: linear-gradient(90deg, var(--fk-accent-2), var(--fk-accent)) !important;
+    box-shadow: 0 0 8px rgba(var(--fk-accent2-rgb), 0.8);
     transition: width 0.25s ease;
   }
 
@@ -198,10 +426,10 @@ header.navbar.fors-u-nav .nav-container {
   .fors-u-nav .nav-link:hover,
   .fors-u-nav .nav-link.active {
     color: #ffffff !important;
-    background: rgba(56, 189, 248, 0.16);
+    background: rgba(var(--fk-accent2-rgb), 0.16);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 0 16px rgba(59, 130, 246, 0.24);
+      0 0 16px rgba(var(--fk-accent-rgb), 0.24);
   }
 }
 
@@ -243,7 +471,7 @@ header.navbar.fors-u-nav .nav-container {
     background: rgba(11, 17, 32, 0.85) !important;
     -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
     backdrop-filter: blur(26px) saturate(190%) !important;
-    border: 1px solid rgba(96, 165, 250, 0.3) !important;
+    border: 1px solid rgba(var(--fk-accent2-rgb), 0.32) !important;
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75) !important;
     transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
     z-index: 10001 !important;
@@ -261,7 +489,7 @@ header.navbar.fors-u-nav .nav-container {
   }
 
   .fors-u-nav .nav-link.active {
-    background: rgba(56, 189, 248, 0.16);
+    background: rgba(var(--fk-accent2-rgb), 0.16);
     color: #ffffff !important;
   }
 }
