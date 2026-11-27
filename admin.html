@@ -773,6 +773,7 @@
       <nav class="section-nav-bar" aria-label="Dashboard Sections">
         <button type="button" class="sec-nav-btn active" data-sec="all"><i class="fa-solid fa-layer-group"></i> All Sections</button>
         <button type="button" class="sec-nav-btn" data-sec="sec-live"><i class="fa-solid fa-bullhorn"></i> Live Controls</button>
+        <button type="button" class="sec-nav-btn" data-sec="sec-theme"><i class="fa-solid fa-palette"></i> Site Theme</button>
         <button type="button" class="sec-nav-btn" data-sec="sec-pricing"><i class="fa-solid fa-tags"></i> Pricing &amp; Links</button>
         <button type="button" class="sec-nav-btn" data-sec="sec-cards"><i class="fa-solid fa-cubes"></i> Cards &amp; Likes</button>
         <button type="button" class="sec-nav-btn" data-sec="sec-uploads"><i class="fa-solid fa-inbox"></i> Student Uploads</button>
@@ -972,6 +973,74 @@
           </div>
 
           <div id="livePyqsAdminList" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;"></div>
+        </div>
+      </div>
+
+      <div class="sec-divider" data-divider-for="sec-theme"><div class="sec-divider-node"></div></div>
+
+      <!-- ==================================================
+           SECTION: UNIVERSAL WEBSITE THEME CONTROLLER
+           ================================================== -->
+      <div class="admin-section" id="sec-theme" data-section="sec-theme">
+        <div class="sec-heading-block">
+          <div class="sec-heading-left">
+            <span class="sec-pill"><i class="fa-solid fa-palette"></i> Universal Appearance</span>
+            <h2 class="sec-title">Website Live <span>Theme Controller</span></h2>
+          </div>
+        </div>
+
+        <div class="broadcast-card">
+          <div class="broadcast-header">
+            <div>
+              <h3>
+                <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-blue);"></i>
+                Switch Entire Site Theme (All Pages)
+              </h3>
+              <span style="font-size: 0.78rem; color: var(--text-dim);">Changes apply across Home, Syllabus, Notes, PYQs, Practicals &amp; Contact instantly</span>
+            </div>
+            <span class="cat-badge" id="activeThemeLiveBadge" style="font-size: 0.78rem; padding: 6px 14px;">LIVE: OCEAN BLUE</span>
+          </div>
+
+          <!-- Event & Color Preset Theme Cards -->
+          <div id="themePresetsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;"></div>
+
+          <!-- Custom Color Picker Row -->
+          <div style="background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+              <div>
+                <label style="display:block; font-size:0.72rem; color:var(--text-muted); margin-bottom:4px;">Primary Accent</label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <input type="color" id="customAccentInput" value="#3b82f6" style="width:38px; height:32px; border:none; border-radius:6px; background:transparent; cursor:pointer;">
+                  <span id="customAccentHex" style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--text-dim);">#3b82f6</span>
+                </div>
+              </div>
+
+              <div>
+                <label style="display:block; font-size:0.72rem; color:var(--text-muted); margin-bottom:4px;">Secondary Glow</label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <input type="color" id="customAccent2Input" value="#38bdf8" style="width:38px; height:32px; border:none; border-radius:6px; background:transparent; cursor:pointer;">
+                  <span id="customAccent2Hex" style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--text-dim);">#38bdf8</span>
+                </div>
+              </div>
+
+              <div>
+                <label style="display:block; font-size:0.72rem; color:var(--text-muted); margin-bottom:4px;">Background Base</label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <input type="color" id="customBgInput" value="#0b1120" style="width:38px; height:32px; border:none; border-radius:6px; background:transparent; cursor:pointer;">
+                  <span id="customBgHex" style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--text-dim);">#0b1120</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn-action-nav" id="resetDefaultThemeBtn">
+                <i class="fa-solid fa-rotate-left"></i> Reset Default
+              </button>
+              <button type="button" class="btn-save-notice" id="publishThemeBtn">
+                <i class="fa-solid fa-paintbrush"></i> Publish Theme Live
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1382,6 +1451,7 @@
       { id: 'notes-sem4-python-handwritten', title: 'Python Programming Notes', cat: 'Notes', sem: 'Sem 4' },
       { id: 'notes-sem4-minor-cpp-python-handwritten', title: 'Minor C++ & Python Notes', cat: 'Notes', sem: 'Sem 4' },
       { id: 'notes-sem4-web-technologies', title: 'Web Technologies Notes', cat: 'Notes', sem: 'Sem 4' },
+      { id: 'notes-sem5-foundation-ai-infographics', title: 'Foundation of AI Infographics', cat: 'Notes', sem: 'Sem 5' },
       { id: 'notes-sem5-core-java-handwritten', title: 'Core Java Notes', cat: 'Notes', sem: 'Sem 5' },
       { id: 'notes-sem5-se-handwritten', title: 'Software Engineering Notes', cat: 'Notes', sem: 'Sem 5' },
       { id: 'notes-sem5-adv-python-handwritten', title: 'Adv Python Notes', cat: 'Notes', sem: 'Sem 5' },
@@ -1616,6 +1686,7 @@
       syncContributorsAdmin();
       syncPricingAdmin();
       syncPyqManagerAdmin();
+      syncSiteThemeAdmin();
       startLiveClock();
     }
 
@@ -2342,7 +2413,8 @@
         studentContributions: studentUploadsList,
         blockedWords: currentBlockedWords,
         cardPricing: savedPricingCache,
-        livePyqs: livePyqsCache
+        livePyqs: livePyqsCache,
+        activeTheme: selectedThemeKey
       };
       const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -3224,6 +3296,135 @@
       } finally {
         btn.disabled = false;
       }
+    });
+
+    // -------------------------------------------------------------
+    // UNIVERSAL WEBSITE THEME CONTROLLER (Admin -> site_settings/site_theme)
+    // -------------------------------------------------------------
+    const THEME_PRESETS = [
+      { key: 'ocean-blue',   label: 'Ocean Blue (Default)',  accent: '#3b82f6', accent2: '#38bdf8', bg: '#0b1120' },
+      { key: 'doomsday',     label: 'Avengers: Doomsday',    accent: '#16a34a', accent2: '#4ade80', bg: '#050b07' },
+      { key: 'royal-purple', label: 'Cosmic / Secret Wars',  accent: '#8b5cf6', accent2: '#c084fc', bg: '#0c0a1a' },
+      { key: 'emerald',      label: 'Emerald Matrix',        accent: '#10b981', accent2: '#34d399', bg: '#061410' },
+      { key: 'crimson',      label: 'Crimson / Scarlet',     accent: '#f43f5e', accent2: '#fb7185', bg: '#14090e' },
+      { key: 'amber',        label: 'Festive / Exam Gold',   accent: '#f59e0b', accent2: '#fbbf24', bg: '#120e07' },
+      { key: 'cyber-teal',   label: 'Cyber Neon Teal',       accent: '#06b6d4', accent2: '#22d3ee', bg: '#061318' },
+      { key: 'custom',       label: 'Custom Event Mix',      accent: '#ec4899', accent2: '#f472b6', bg: '#140914' }
+    ];
+
+    const siteThemeDocRef = db.collection('site_settings').doc('site_theme');
+    let selectedThemeKey = 'ocean-blue';
+
+    function renderThemePresetCards() {
+      const grid = document.getElementById('themePresetsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      THEME_PRESETS.forEach(t => {
+        const isActive = selectedThemeKey === t.key;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.style.cssText = `
+          text-align:left; padding:12px 14px; border-radius:12px; cursor:pointer; transition:all 0.2s;
+          background:${isActive ? 'rgba(56,189,248,0.16)' : 'rgba(15,23,42,0.45)'};
+          border:1.5px solid ${isActive ? t.accent2 : 'var(--border-subtle)'};
+          box-shadow:${isActive ? '0 0 20px ' + t.accent + '44' : 'none'};
+          display:flex; flex-direction:column; gap:8px; color:#fff;
+        `;
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span style="width:14px; height:14px; border-radius:50%; background:${t.bg}; border:1px solid rgba(255,255,255,0.3);"></span>
+              <span style="width:14px; height:14px; border-radius:50%; background:${t.accent};"></span>
+              <span style="width:14px; height:14px; border-radius:50%; background:${t.accent2};"></span>
+            </div>
+            ${isActive ? '<i class="fa-solid fa-circle-check" style="color:' + t.accent2 + ';"></i>' : ''}
+          </div>
+          <div style="font-size:0.84rem; font-weight:700;">${escapeHTML(t.label)}</div>
+        `;
+
+        card.addEventListener('click', () => {
+          selectedThemeKey = t.key;
+          if (t.key !== 'custom') {
+            setColorPickers(t.accent, t.accent2, t.bg);
+          }
+          renderThemePresetCards();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function setColorPickers(a1, a2, bg) {
+      const c1 = document.getElementById('customAccentInput');
+      const c2 = document.getElementById('customAccent2Input');
+      const cbg = document.getElementById('customBgInput');
+      if (c1 && a1) { c1.value = a1; document.getElementById('customAccentHex').textContent = a1; }
+      if (c2 && a2) { c2.value = a2; document.getElementById('customAccent2Hex').textContent = a2; }
+      if (cbg && bg) { cbg.value = bg; document.getElementById('customBgHex').textContent = bg; }
+    }
+
+    ['customAccentInput', 'customAccent2Input', 'customBgInput'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', (e) => {
+        const hexId = id.replace('Input', 'Hex');
+        const hexEl = document.getElementById(hexId);
+        if (hexEl) hexEl.textContent = e.target.value;
+        selectedThemeKey = 'custom';
+        renderThemePresetCards();
+      });
+    });
+
+    function syncSiteThemeAdmin() {
+      renderThemePresetCards();
+      siteThemeDocRef.onSnapshot(doc => {
+        const data = doc.exists ? (doc.data() || {}) : {};
+        selectedThemeKey = data.theme || 'ocean-blue';
+        const preset = THEME_PRESETS.find(p => p.key === selectedThemeKey) || THEME_PRESETS[0];
+
+        setColorPickers(
+          data.customAccent || preset.accent,
+          data.customAccent2 || preset.accent2,
+          data.customBg || preset.bg
+        );
+
+        const badge = document.getElementById('activeThemeLiveBadge');
+        if (badge) badge.textContent = `LIVE: ${selectedThemeKey.replace('-', ' ').toUpperCase()}`;
+        renderThemePresetCards();
+      }, err => console.warn("Site theme sync error:", err));
+    }
+
+    async function saveThemeToFirestore(themeKey, accent, accent2, bg) {
+      const btn = document.getElementById('publishThemeBtn');
+      if (btn) btn.disabled = true;
+      try {
+        await siteThemeDocRef.set({
+          theme: themeKey,
+          customAccent: accent,
+          customAccent2: accent2,
+          customBg: bg,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        showToast(`Website theme updated to "${themeKey}" across all pages!`, "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to publish theme!", "danger");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.getElementById('publishThemeBtn')?.addEventListener('click', () => {
+      const a1 = document.getElementById('customAccentInput')?.value || '#3b82f6';
+      const a2 = document.getElementById('customAccent2Input')?.value || '#38bdf8';
+      const bg = document.getElementById('customBgInput')?.value || '#0b1120';
+      saveThemeToFirestore(selectedThemeKey, a1, a2, bg);
+    });
+
+    document.getElementById('resetDefaultThemeBtn')?.addEventListener('click', () => {
+      selectedThemeKey = 'ocean-blue';
+      setColorPickers('#3b82f6', '#38bdf8', '#0b1120');
+      renderThemePresetCards();
+      saveThemeToFirestore('ocean-blue', '#3b82f6', '#38bdf8', '#0b1120');
     });
   </script>
 
