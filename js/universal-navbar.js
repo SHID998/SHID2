@@ -1,7 +1,114 @@
 (function () {
   "use strict";
 
-  // Script ke src se automatic folder depth pata lagaye ("", "../", "../../")
+  // =========================================================================
+  // 🎨 UNIVERSAL THEME ENGINE (Synced Live with admin.html -> site_settings/site_theme)
+  // =========================================================================
+  var THEME_STORAGE_KEY = "forsko_universal_theme_v1";
+  var FIRESTORE_THEME_REST_URL =
+    "https://firestore.googleapis.com/v1/projects/forsko-app/databases/(default)/documents/site_settings/site_theme";
+
+  function hexToRgbStr(hex) {
+    if (!hex || typeof hex !== "string") return "59, 130, 246";
+    var clean = hex.replace("#", "").trim();
+    if (clean.length === 3) {
+      clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "59, 130, 246";
+    var r = parseInt(clean.substring(0, 2), 16);
+    var g = parseInt(clean.substring(2, 4), 16);
+    var b = parseInt(clean.substring(4, 6), 16);
+    return r + ", " + g + ", " + b;
+  }
+
+  function applyUniversalTheme(cfg) {
+    var root = document.documentElement;
+    var theme = (cfg && cfg.theme) ? cfg.theme : "ocean-blue";
+    root.setAttribute("data-theme", theme);
+
+    if (theme === "custom" && cfg.customAccent) {
+      var accent = cfg.customAccent;
+      var accent2 = cfg.customAccent2 || accent;
+      var bg = cfg.customBg || "#0b1120";
+      var rgb1 = hexToRgbStr(accent);
+      var rgb2 = hexToRgbStr(accent2);
+
+      root.style.setProperty("--fk-bg", bg);
+      root.style.setProperty(
+        "--fk-bg-gradient",
+        "radial-gradient(circle at top center, rgba(" + rgb1 + ", 0.22) 0%, " + bg + " 75%)"
+      );
+      root.style.setProperty("--fk-accent", accent);
+      root.style.setProperty("--fk-accent-2", accent2);
+      root.style.setProperty("--fk-accent-hover", accent);
+      root.style.setProperty("--fk-accent-rgb", rgb1);
+      root.style.setProperty("--fk-accent2-rgb", rgb2);
+    } else {
+      root.style.removeProperty("--fk-bg");
+      root.style.removeProperty("--fk-bg-gradient");
+      root.style.removeProperty("--fk-accent");
+      root.style.removeProperty("--fk-accent-2");
+      root.style.removeProperty("--fk-accent-hover");
+      root.style.removeProperty("--fk-accent-rgb");
+      root.style.removeProperty("--fk-accent2-rgb");
+    }
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({
+        theme: theme,
+        customAccent: cfg && cfg.customAccent ? cfg.customAccent : "",
+        customAccent2: cfg && cfg.customAccent2 ? cfg.customAccent2 : "",
+        customBg: cfg && cfg.customBg ? cfg.customBg : ""
+      }));
+    } catch (e) {}
+  }
+
+  // 1. Page load par 0ms me cached theme lagao (no flicker)
+  try {
+    var cachedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (cachedTheme) {
+      applyUniversalTheme(JSON.parse(cachedTheme));
+    } else {
+      applyUniversalTheme({ theme: "ocean-blue" });
+    }
+  } catch (e) {
+    applyUniversalTheme({ theme: "ocean-blue" });
+  }
+
+  // 2. Firestore se live Admin theme sync karo (Firebase SDK ya REST API se)
+  function syncThemeFromAdmin() {
+    if (typeof firebase !== "undefined" && firebase.apps && firebase.apps.length && typeof firebase.firestore === "function") {
+      try {
+        firebase.firestore().collection("site_settings").doc("site_theme").onSnapshot(function (doc) {
+          if (doc.exists) {
+            applyUniversalTheme(doc.data() || {});
+          }
+        }, function () {});
+        return;
+      } catch (e) {}
+    }
+
+    // Jin pages par Firebase SDK load nahi hai (contact.html, syllabus.html, etc.)
+    if (typeof fetch === "function") {
+      fetch(FIRESTORE_THEME_REST_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (json) {
+          if (!json || !json.fields) return;
+          var f = json.fields;
+          applyUniversalTheme({
+            theme: f.theme && f.theme.stringValue ? f.theme.stringValue : "ocean-blue",
+            customAccent: f.customAccent && f.customAccent.stringValue ? f.customAccent.stringValue : "",
+            customAccent2: f.customAccent2 && f.customAccent2.stringValue ? f.customAccent2.stringValue : "",
+            customBg: f.customBg && f.customBg.stringValue ? f.customBg.stringValue : ""
+          });
+        })
+        .catch(function () {});
+    }
+  }
+
+  // =========================================================================
+  // 🧭 UNIVERSAL FLOATING NAVBAR
+  // =========================================================================
   var currentScript = document.currentScript;
   var scriptSrc = currentScript ? (currentScript.getAttribute("src") || "") : "";
   var basePath = scriptSrc.replace(/js\/universal-navbar\.js.*$/, "");
@@ -13,16 +120,16 @@
     { label: "PYQs", href: "pages/pyqs.html", match: ["pyqs"] },
     { label: "Question Banks", href: "pages/question-bank.html", match: ["question-bank", "qb-"] },
     { label: "Sample Papers", href: "pages/paper-patterns.html", match: ["paper-patterns"] },
-    { label: "Practicals", href: "pages/practical.html", match: ["p-","practical"] },
+    { label: "Practicals", href: "pages/practical.html", match: ["p-", "practical"] },
     { label: "Contact", href: "pages/contact.html", match: ["contact"] }
   ];
 
-function getActiveHref() {
+  function getActiveHref() {
     var path = window.location.pathname.toLowerCase();
     var file = path.split("/").pop() || "index.html";
 
     // 1. Specific categories FIRST (taaki "first-year" ya "semester1" Syllabus se clash na kare)
-    if (path.indexOf("/practical") !== -1 || file.indexOf("practical") !== -1 || path.indexOf("/lab") !== -1) {
+    if (path.indexOf("/practical") !== -1 || file.indexOf("practical") !== -1 || file.indexOf("p-") === 0 || path.indexOf("/lab") !== -1) {
       return "pages/practical.html";
     }
     if (path.indexOf("/notes/") !== -1 || file.indexOf("notes") !== -1) {
@@ -148,6 +255,7 @@ function getActiveHref() {
     }
 
     applyHeroOffset(navEl);
+    syncThemeFromAdmin();
 
     var hamburger = document.getElementById("forskoHamburger");
     var navMenu = document.getElementById("forskoNavMenu");
@@ -208,4 +316,3 @@ function getActiveHref() {
     initUniversalNavbar();
   }
 })();
-
