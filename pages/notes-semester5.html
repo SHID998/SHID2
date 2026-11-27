@@ -16,13 +16,18 @@
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="../css/notes-semester.css">
   <link rel="stylesheet" href="../css/universal-navbar.css">
-  <meta name="google-adsense-account" content="ca-pub-2517685702851074">
+
 
   <!-- Paid Notes & Full-Width Button Custom Styles -->
   <style>
     /* ==========================================
        FORSKO PAID NOTES CARDS STYLING (GOLD VIP)
        ========================================== */
+
+
+       
+
+
     .subject-card-paid {
       position: relative;
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.98) 100%) !important;
@@ -218,6 +223,160 @@
     .subject-card:not(.subject-card-paid) .card-actions .download-btn {
       display: none !important;
     }
+
+
+    /* ==========================================
+       SOLO TOP FEATURED PAID CARD (AI SPECIAL)
+       ========================================== */
+    .card-paid-featured-ai {
+      grid-column: 1 / -1 !important; /* Puri row me akela Solo Card banayega */
+      flex: 1 0 100% !important;
+      width: 100% !important;
+      background: linear-gradient(135deg, rgba(14, 38, 68, 0.96) 0%, rgba(15, 23, 42, 0.99) 55%, rgba(45, 28, 12, 0.92) 100%) !important;
+      border: 2px solid #38bdf8 !important;
+      box-shadow:
+        0 14px 40px -6px rgba(0, 0, 0, 0.85),
+        0 0 32px rgba(56, 189, 248, 0.35),
+        0 0 18px rgba(245, 158, 11, 0.25),
+        inset 0 0 24px rgba(56, 189, 248, 0.12) !important;
+      animation: aiFeaturedPulse 3.2s ease-in-out infinite alternate;
+      position: relative;
+    }
+
+    @keyframes aiFeaturedPulse {
+      0% {
+        border-color: #38bdf8;
+        box-shadow:
+          0 14px 40px -6px rgba(0, 0, 0, 0.85),
+          0 0 26px rgba(56, 189, 248, 0.32),
+          0 0 16px rgba(245, 158, 11, 0.2);
+      }
+      100% {
+        border-color: #fbbf24;
+        box-shadow:
+          0 16px 45px -6px rgba(0, 0, 0, 0.9),
+          0 0 38px rgba(56, 189, 248, 0.48),
+          0 0 28px rgba(245, 158, 11, 0.42);
+      }
+    }
+
+    .card-paid-featured-ai:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8 !important;
+      box-shadow:
+        0 20px 50px -6px rgba(0, 0, 0, 0.92),
+        0 0 46px rgba(56, 189, 248, 0.6),
+        0 0 30px rgba(245, 158, 11, 0.45) !important;
+    }
+
+    /* Solo Wide Card Inner 2-Column Layout */
+    .ai-solo-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .ai-solo-right {
+      background: rgba(11, 17, 32, 0.58);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ai-spotlight-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      margin: 0 0 12px 0;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #f59e0b 100%);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
+    }
+
+    .status-ai-featured {
+      background: rgba(56, 189, 248, 0.16) !important;
+      color: #38bdf8 !important;
+      border: 1px solid rgba(56, 189, 248, 0.5) !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .solved-pill-ai {
+      background: linear-gradient(135deg, #0ea5e9, #f59e0b);
+      color: #ffffff;
+    }
+
+    .card-pricing-featured {
+      margin-top: 0 !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+      background: linear-gradient(135deg, rgba(11, 17, 32, 0.85), rgba(14, 38, 68, 0.75)) !important;
+    }
+
+    .btn-preview-ai {
+      border: 1.2px solid rgba(56, 189, 248, 0.5) !important;
+      color: #7dd3fc !important;
+    }
+    .btn-preview-ai:hover {
+      background: rgba(56, 189, 248, 0.16) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+    }
+
+    .btn-buy-ai-featured {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 50%, #f59e0b 100%) !important;
+      background-size: 200% auto !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.45), 0 0 18px rgba(245, 158, 11, 0.3) !important;
+      transition: all 0.3s ease !important;
+    }
+    .btn-buy-ai-featured:hover {
+      background-position: right center !important;
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.65), 0 0 28px rgba(245, 158, 11, 0.55) !important;
+      color: #ffffff !important;
+    }
+
+    /* Mobile par normal vertical card stack hoga */
+    @media (max-width: 768px) {
+      .ai-solo-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .ai-solo-right {
+        padding: 12px;
+      }
+    }
+
+
+    /* ==========================================
+       SOLO BOTTOM GOLD CARD (MINOR SUBJECT)
+       ========================================== */
+    .card-solo-gold {
+      grid-column: 1 / -1 !important; /* Puri row me akela full-width card */
+      flex: 1 0 100% !important;
+      width: 100% !important;
+    }
+
+    .card-solo-gold .ai-solo-right {
+      background: rgba(11, 17, 32, 0.58);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .card-solo-gold .card-pricing-row {
+      margin-top: 0 !important;
+    }
   </style>
 </head>
 <body>
@@ -275,6 +434,102 @@
     <section class="subjects-section">
       <div class="subjects-container">
         <div class="subjects-grid">
+
+
+
+
+        
+
+          <!-- ================= SOLO TOP CARD: Foundation of AI Infographics (FEATURED PAID) ================= -->
+          <div class="subject-card subject-card-paid card-paid-featured-ai" data-card-id="notes-sem5-foundation-ai-infographics">
+            <div class="card-glass-glow"></div>
+
+            <div class="ai-solo-layout">
+              <!-- Left Side: Title, Badge & Features -->
+              <div class="ai-solo-left">
+                <div class="ai-spotlight-ribbon">
+                  <i class="fa-solid fa-bolt"></i> Featured • AI Special
+                </div>
+
+                <div class="subject-card-header">
+                  <div class="subject-icon" style="color: #38bdf8;"><i class="fa-solid fa-robot"></i></div>
+                  <span class="status-badge status-ai-featured">
+                    <i class="fa-solid fa-crown"></i> VIP Visual • Locked
+                  </span>
+                </div>
+
+                <h2 class="subject-title">
+                  Foundation of Artificial Intelligence <span class="solved-pill solved-pill-ai">NOTES</span>
+                </h2>
+
+                <p class="paid-features-text">
+                  <i class="fa-solid fa-circle-check"></i> High-Resolution Notes &amp; Flowcharts<br>
+                  <i class="fa-solid fa-circle-check"></i> AI Agents, Search Algorithms &amp; Quick Exam Revision<br>
+                  <i class="fa-solid fa-circle-check"></i> Instant Automatic Download after Payment
+                </p>
+              </div>
+
+              <!-- Right Side: Price Box & Buttons -->
+              <div class="ai-solo-right">
+                <div class="card-pricing-row card-pricing-featured">
+                  <span class="strike-price"><del>₹100</del></span>
+                  <span class="final-price" style="color: #38bdf8;">₹30</span>
+                  <span class="save-tag">SAVE 76%</span>
+                </div>
+
+                <div class="card-actions">
+                  <!-- 🔴 Yahan AI Infographics ka SAMPLE Preview PDF link dalein -->
+                  <a href="https://zsjybiqjxacjvqfyxeoa.supabase.co/storage/v1/object/public/forsko-materials/forsko%20resources/notes/sem5/ai%20sample.pdf" target="_blank" rel="noopener noreferrer" class="btn-preview btn-preview-ai">
+                    <i class="fa-regular fa-eye"></i>
+                    <span>Preview PDF (Sample)</span>
+                  </a>
+
+                  <!-- 🔴 Yahan AI Infographics ka Razorpay Payment Link dalein -->
+                  <a href="https://rzp.io/rzp/ai-sem5" target="_blank" rel="noopener noreferrer" class="paper-btn btn-unlock-full btn-buy-ai-featured">
+                    <i class="fa-solid fa-lock-open"></i>
+                    <span>Pay ₹30 &amp; Download PDF</span>
+                  </a>
+                </div>
+
+                <span class="upi-note">
+                  <i class="fa-solid fa-shield-halved"></i> Instant PDF via Navi / PhonePe / Paytm / UPI
+                </span>
+              </div>
+            </div>
+
+            <!-- Feedback & Comments -->
+            <div class="card-feedback">
+              <div class="feedback-actions">
+                <button class="action-btn like-btn" title="Like">
+                  <i class="fa-regular fa-heart"></i>
+                  <span class="like-count">125</span>
+                </button>
+                <button class="action-btn dislike-btn" title="Dislike">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>
+                <button class="action-btn comment-toggle-btn" title="Comments">
+                  <i class="fa-regular fa-comment-dots"></i>
+                  <span class="comment-count-badge">0</span>
+                </button>
+                <button class="action-btn share-btn" title="Share on WhatsApp">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </button>
+              </div>
+
+              <div class="comments-dropdown">
+                <div class="comments-list"></div>
+                <form class="comment-form">
+                  <input type="text" class="comment-input user-name" placeholder="Your Name..." required>
+                  <div class="input-with-btn">
+                    <input type="text" class="comment-input user-text" placeholder="Write a Comment...." required>
+                    <button type="submit" class="comment-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= Iske neeche Core Java Card 1 se sab as it is rahenge ================= -->
 
           <!-- ================= Card 1: Core Java Programming Hand Written Notes (GOLD VIP PAID) ================= -->
           <div class="subject-card subject-card-paid card-paid-gold" data-card-id="notes-sem5-core-java-handwritten">
@@ -813,51 +1068,57 @@
             </div>
           </div>
 
-          <!-- ================= Card 9: Minor - Computer Networks & Python (GOLD VIP PAID) ================= -->
-          <div class="subject-card subject-card-paid card-paid-gold" data-card-id="notes-sem5-minor-cn-adv-python">
+         <!-- ================= Card 9: Minor - Computer Networks & Python (SOLO BOTTOM GOLD VIP) ================= -->
+          <div class="subject-card subject-card-paid card-paid-gold card-solo-gold" data-card-id="notes-sem5-minor-cn-adv-python">
             <div class="card-glass-glow"></div>
-            
-            <div class="subject-card-header">
-              <div class="subject-icon" style="color: #f59e0b;"><i class="fa-solid fa-network-wired"></i></div>
-              <span class="status-badge status-gold">
-                <i class="fa-solid fa-crown"></i> VIP Minor • Locked
-              </span>
+
+            <div class="ai-solo-layout">
+              <!-- Left Side: Title, Badge & Features -->
+              <div class="ai-solo-left">
+                <div class="subject-card-header">
+                  <div class="subject-icon" style="color: #f59e0b;"><i class="fa-solid fa-network-wired"></i></div>
+                  <span class="status-badge status-gold">
+                    <i class="fa-solid fa-crown"></i> VIP Minor • Locked
+                  </span>
+                </div>
+
+                <h2 class="subject-title">
+                  Minor - CN &amp; Python <span class="solved-pill">HANDWRITTEN</span>
+                </h2>
+
+                <p class="paid-features-text">
+                  <i class="fa-solid fa-circle-check"></i> Complete Unit-wise Minor Subject Hand Written Notes<br>
+                  <i class="fa-solid fa-circle-check"></i> Networking Layers, Architecture &amp; Python Implementation<br>
+                  <i class="fa-solid fa-circle-check"></i> Instant Automatic Download after Payment
+                </p>
+              </div>
+
+              <!-- Right Side: Price Box & Buttons -->
+              <div class="ai-solo-right">
+                <div class="card-pricing-row">
+                  <span class="strike-price"><del>₹79</del></span>
+                  <span class="final-price" style="color: #fbbf24;">₹25</span>
+                  <span class="save-tag">SAVE 68%</span>
+                </div>
+
+                <div class="card-actions">
+                  <a href="https://zsjybiqjxacjvqfyxeoa.supabase.co/storage/v1/object/public/forsko-materials/forsko%20resources/notes/sem5/sem5%20Minor%20sample.pdf" target="_blank" rel="noopener noreferrer" class="btn-preview btn-preview-gold">
+                    <i class="fa-regular fa-eye"></i>
+                    <span>Preview PDF (Sample)</span>
+                  </a>
+
+                  <!-- 🔴 Yahan Sem 5 Minor Notes ka Razorpay Link Dalein -->
+                  <a href="https://rzp.io/rzp/sem5-notes-minor" target="_blank" rel="noopener noreferrer" class="paper-btn btn-unlock-full btn-buy-gold">
+                    <i class="fa-solid fa-lock-open"></i>
+                    <span>Pay ₹25 &amp; Download Notes</span>
+                  </a>
+                </div>
+
+                <span class="upi-note">
+                  <i class="fa-solid fa-shield-halved"></i> Instant PDF via Navi / PhonePe / Paytm / UPI
+                </span>
+              </div>
             </div>
-
-            <h2 class="subject-title">
-              Minor - CN & Python <span class="solved-pill">HANDWRITTEN</span>
-            </h2>
-
-            <p class="paid-features-text">
-              <i class="fa-solid fa-circle-check"></i> Complete Unit-wise Minor Subject Hand Written Notes<br>
-              <i class="fa-solid fa-circle-check"></i> Networking Layers, Architecture & Python Implementation<br>
-              <i class="fa-solid fa-circle-check"></i> Instant Automatic Download after Payment
-            </p>
-
-            <!-- Price Row -->
-            <div class="card-pricing-row">
-              <span class="strike-price"><del>₹79</del></span>
-              <span class="final-price" style="color: #fbbf24;">₹25</span>
-              <span class="save-tag">SAVE 68%</span>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="card-actions">
-              <a href="https://zsjybiqjxacjvqfyxeoa.supabase.co/storage/v1/object/public/forsko-materials/forsko%20resources/notes/sem5/sem5%20Minor%20sample.pdf" target="_blank" rel="noopener noreferrer" class="btn-preview btn-preview-gold">
-                <i class="fa-regular fa-eye"></i>
-                <span>Preview PDF (Sample)</span>
-              </a>
-
-              <!-- 🔴 Yahan Sem 5 Minor Notes ka Razorpay Link Dalein -->
-              <a href="https://rzp.io/rzp/sem5-notes-minor" target="_blank" rel="noopener noreferrer" class="paper-btn btn-unlock-full btn-buy-gold">
-                <i class="fa-solid fa-lock-open"></i>
-                <span>Pay ₹25 & Download Notes</span>
-              </a>
-            </div>
-
-            <span class="upi-note">
-              <i class="fa-solid fa-shield-halved"></i> Instant PDF via Navi / PhonePe / Paytm / UPI
-            </span>
 
             <!-- Feedback & Comments -->
             <div class="card-feedback">
@@ -891,55 +1152,7 @@
             </div>
           </div>
 
-          <!-- ================= Card 10: Foundation of AI Infographics (FREE) ================= -->
-          <div class="subject-card" data-card-id="notes-sem5-foundation-ai-infographics">
-            <div class="card-glass-glow"></div>
-            <div class="subject-card-header">
-              <div class="subject-icon"><i class="fa-solid fa-robot"></i></div>
-              <span class="subject-tag">Infographics</span>
-            </div>
-            <h2 class="subject-title">Foundation of Artificial Intelligence Infographics</h2>
-            <p class="subject-description">Explore visual infographics covering key concepts, diagrams, flowcharts and quick revision topics for Foundation of Artificial Intelligence.</p>
-            
-            <div class="card-actions">
-              <a href="https://zsjybiqjxacjvqfyxeoa.supabase.co/storage/v1/object/public/forsko-materials/forsko%20resources/notes/sem5/sem5-foundation-ai-handwritten.pdf" target="_blank" rel="noopener noreferrer" class="pdf-btn">
-                <i class="fa-solid fa-file-pdf"></i>
-                <span>View PDF</span>
-              </a>
-            </div>
-
-            <!-- Feedback & Comments -->
-            <div class="card-feedback">
-              <div class="feedback-actions">
-                <button class="action-btn like-btn" title="Like">
-                  <i class="fa-regular fa-heart"></i>
-                  <span class="like-count">125</span>
-                </button>
-                <button class="action-btn dislike-btn" title="Dislike">
-                  <i class="fa-solid fa-arrow-down"></i>
-                </button>
-                <button class="action-btn comment-toggle-btn" title="Comments">
-                  <i class="fa-regular fa-comment-dots"></i>
-                  <span class="comment-count-badge">0</span>
-                </button>
-                <button class="action-btn share-btn" title="Share on WhatsApp">
-                  <i class="fa-brands fa-whatsapp"></i>
-                </button>
-              </div>
-
-              <div class="comments-dropdown">
-                <div class="comments-list"></div>
-                <form class="comment-form">
-                  <input type="text" class="comment-input user-name" placeholder="Your Name..." required>
-                  <div class="input-with-btn">
-                    <input type="text" class="comment-input user-text" placeholder="Write a Comment...." required>
-                    <button type="submit" class="comment-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-
+      
         </div>
       </div>
     </section>
