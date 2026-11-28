@@ -120,7 +120,6 @@
     { label: "PYQs", href: "pages/pyqs.html", match: ["pyqs"] },
     { label: "Question Banks", href: "pages/question-bank.html", match: ["question-bank", "qb-"] },
     { label: "Sample Papers", href: "pages/paper-patterns.html", match: ["paper-patterns"] },
-    { label: "Practicals", href: "pages/practical.html", match: ["p-", "practical"] },
     { label: "Contact", href: "pages/contact.html", match: ["contact"] }
   ];
 
