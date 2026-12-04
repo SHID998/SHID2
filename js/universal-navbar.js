@@ -316,3 +316,135 @@
     initUniversalNavbar();
   }
 })();
+
+
+(() => {
+  const nav = document.querySelector('header.navbar.fors-u-nav');
+  if (!nav) return;
+
+  // 1. Real Optical Glass Bending (SVG feDisplacementMap for Chromium Navbar)
+  if (!document.getElementById('fk-liquid-refract')) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:fixed;width:0;height:0;pointer-events:none;opacity:0;';
+    svg.innerHTML = `
+      <defs>
+        <filter id="fk-liquid-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.007 0.014" numOctaves="2" seed="7" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="3.5" result="smoothMap" />
+          <feDisplacementMap in="SourceGraphic" in2="smoothMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    `;
+    document.body.appendChild(svg);
+
+    const isChromium = !!window.chrome || /Chrome|Chromium|Edg|OPR|Brave/i.test(navigator.userAgent);
+    if (isChromium && !/Firefox/i.test(navigator.userAgent)) {
+      document.documentElement.classList.add('fk-liquid-ready');
+    }
+  }
+
+  // 2. Dynamic Capsule Scroll Morph
+  const syncScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', syncScroll, { passive: true });
+  syncScroll();
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 3. Single rAF Batch (Zero-Lag Navbar Reflection + Rubber Stretch)
+  const navContainer = nav.querySelector('.nav-container');
+  const pendingWrites = new Map();
+  let rafId = 0;
+
+  const flush = () => {
+    rafId = 0;
+    pendingWrites.forEach((props, el) => {
+      for (const [k, v] of Object.entries(props)) {
+        if (v === null) el.style.removeProperty(k);
+        else el.style.setProperty(k, v);
+      }
+    });
+    pendingWrites.clear();
+  };
+
+  const schedule = (el, props) => {
+    pendingWrites.set(el, { ...(pendingWrites.get(el) || {}), ...props });
+    if (!rafId) rafId = requestAnimationFrame(flush);
+  };
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  if (navContainer) {
+    navContainer.addEventListener('pointermove', (e) => {
+      const r = navContainer.getBoundingClientRect();
+      schedule(navContainer, {
+        '--fk-mx': `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`,
+        '--fk-my': `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`
+      });
+    }, { passive: true });
+  }
+
+  nav.querySelectorAll('.nav-link, .logo, .hamburger').forEach((el) => {
+    let pressed = false;
+
+    const applyRubber = (e, isHold) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1.25, 1.25);
+      const ny = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1.25, 1.25);
+
+      const pullX = nx * (isHold ? 7 : 5);
+      const pullY = ny * (isHold ? 5 : 3.5);
+      const ax = Math.abs(nx);
+      const ay = Math.abs(ny);
+
+      const sx = isHold ? 1.07 + ax * 0.04 : 1.045 + ax * 0.05 - ay * 0.02;
+      const sy = isHold ? 0.87 + ay * 0.03 : 1.045 + ay * 0.05 - ax * 0.02;
+
+      schedule(el, {
+        '--fk-tx': `${pullX.toFixed(2)}px`,
+        '--fk-ty': `${(pullY + (isHold ? 1.5 : -2.5)).toFixed(2)}px`,
+        '--fk-sx': sx.toFixed(3),
+        '--fk-sy': sy.toFixed(3)
+      });
+    };
+
+    const resetRubber = () => {
+      pressed = false;
+      el.classList.remove('fk-rubber-pulling', 'fk-rubber-pressed');
+      schedule(el, {
+        '--fk-tx': null,
+        '--fk-ty': null,
+        '--fk-sx': null,
+        '--fk-sy': null
+      });
+    };
+
+    el.addEventListener('pointerdown', (e) => {
+      pressed = true;
+      el.classList.add('fk-rubber-pressed');
+      applyRubber(e, true);
+    }, { passive: true });
+
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' && !pressed) return;
+      el.classList.add('fk-rubber-pulling');
+      applyRubber(e, pressed);
+    }, { passive: true });
+
+    el.addEventListener('pointerup', (e) => {
+      if (!pressed) return;
+      pressed = false;
+      el.classList.remove('fk-rubber-pressed');
+      if (e.pointerType === 'mouse') {
+        el.classList.add('fk-rubber-pulling');
+        applyRubber(e, false);
+      } else {
+        resetRubber();
+      }
+    }, { passive: true });
+
+    el.addEventListener('pointerleave', resetRubber, { passive: true });
+    el.addEventListener('pointercancel', resetRubber, { passive: true });
+  });
+})();
