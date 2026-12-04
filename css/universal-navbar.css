@@ -6,6 +6,7 @@
 :root,
 html[data-theme="ocean-blue"] {
   --fk-bg: #0b1120;
+  --fk-bg-rgb: 11, 17, 32;
   --fk-bg-gradient: radial-gradient(circle at top center, #1e293b 0%, #0b1120 75%);
   --fk-accent: #3b82f6;
   --fk-accent-2: #38bdf8;
@@ -17,6 +18,7 @@ html[data-theme="ocean-blue"] {
 /* 2. Avengers: Doomsday Theme (Doctor Doom Arcane Green & Obsidian) */
 html[data-theme="doomsday"] {
   --fk-bg: #050b07;
+  --fk-bg-rgb: 5, 11, 7;
   --fk-bg-gradient: radial-gradient(circle at top center, #123320 0%, #07140d 45%, #050b07 80%);
   --fk-accent: #15803d;
   --fk-accent-2: #22c55e;
@@ -28,6 +30,7 @@ html[data-theme="doomsday"] {
 /* 3. Cosmic / Secret Wars (Royal Purple) */
 html[data-theme="royal-purple"] {
   --fk-bg: #0c0a1a;
+  --fk-bg-rgb: 12, 10, 26;
   --fk-bg-gradient: radial-gradient(circle at top center, #231942 0%, #0c0a1a 75%);
   --fk-accent: #8b5cf6;
   --fk-accent-2: #c084fc;
@@ -39,6 +42,7 @@ html[data-theme="royal-purple"] {
 /* 4. Emerald Matrix Theme */
 html[data-theme="emerald"] {
   --fk-bg: #061410;
+  --fk-bg-rgb: 6, 20, 16;
   --fk-bg-gradient: radial-gradient(circle at top center, #0d2b22 0%, #061410 75%);
   --fk-accent: #10b981;
   --fk-accent-2: #34d399;
@@ -50,6 +54,7 @@ html[data-theme="emerald"] {
 /* 5. Crimson / Scarlet Theme */
 html[data-theme="crimson"] {
   --fk-bg: #14090e;
+  --fk-bg-rgb: 20, 9, 14;
   --fk-bg-gradient: radial-gradient(circle at top center, #2d121d 0%, #14090e 75%);
   --fk-accent: #f43f5e;
   --fk-accent-2: #fb7185;
@@ -61,6 +66,7 @@ html[data-theme="crimson"] {
 /* 6. Festive / Exam Gold Theme */
 html[data-theme="amber"] {
   --fk-bg: #120e07;
+  --fk-bg-rgb: 18, 14, 7;
   --fk-bg-gradient: radial-gradient(circle at top center, #2c200d 0%, #120e07 75%);
   --fk-accent: #f59e0b;
   --fk-accent-2: #fbbf24;
@@ -72,6 +78,7 @@ html[data-theme="amber"] {
 /* 7. Cyber Neon Teal */
 html[data-theme="cyber-teal"] {
   --fk-bg: #061318;
+  --fk-bg-rgb: 6, 19, 24;
   --fk-bg-gradient: radial-gradient(circle at top center, #0c2b36 0%, #061318 75%);
   --fk-accent: #06b6d4;
   --fk-accent-2: #22d3ee;
@@ -81,7 +88,7 @@ html[data-theme="cyber-teal"] {
 }
 
 /* ==========================================================================
-   UNIVERSAL THEME OVERRIDES (Jab theme != ocean-blue)
+   UNIVERSAL THEME OVERRIDES (Jab theme != ocean-blue) - UNTOUCHED
    ========================================================================== */
 html[data-theme]:not([data-theme="ocean-blue"]) body {
   background-color: var(--fk-bg) !important;
@@ -227,8 +234,21 @@ html[data-theme]:not([data-theme="ocean-blue"]) .divider-node {
 }
 
 /* ==========================================================================
-   FORSKO UNIVERSAL FLOATING LIQUID GLASS NAVBAR
+   FORSKO AGENTIC LIQUID GLASS NAVBAR + COLOROS 17 RUBBER BOUNCE
    ========================================================================== */
+
+@property --fk-rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
+:root {
+  --fk-nav-spring: cubic-bezier(0.22, 1.62, 0.36, 1);
+  --fk-nav-elastic: cubic-bezier(0.22, 1.45, 0.36, 1);
+  --fk-mx: 30%;
+  --fk-my: 15%;
+}
 
 html body .hero,
 html body .page-hero,
@@ -236,12 +256,12 @@ html body .fors-nav-offset {
   padding-top: 125px !important;
 }
 
-/* Floating Fixed Wrapper */
+/* Floating Fixed Wrapper (Dynamic Capsule Scroll-Morph) */
 header.navbar.fors-u-nav {
   position: fixed !important;
-  top: 10px !important;
-  left: 12px !important;
-  right: 12px !important;
+  top: 12px !important;
+  left: 14px !important;
+  right: 14px !important;
   width: auto !important;
   z-index: 10000 !important;
   background: transparent !important;
@@ -254,13 +274,26 @@ header.navbar.fors-u-nav {
   margin: 0 !important;
   overflow: visible !important;
   pointer-events: none;
+  transition:
+    top 0.55s var(--fk-nav-elastic),
+    left 0.55s var(--fk-nav-elastic),
+    right 0.55s var(--fk-nav-elastic) !important;
+  animation: forskoNavDropIn 0.75s var(--fk-nav-elastic) both;
 }
 
 header.navbar.fors-u-nav.scrolled {
+  top: 10px !important;
+  left: 26px !important;
+  right: 26px !important;
   box-shadow: none !important;
 }
 
-/* Full Left-to-Right Capsule (84px height) */
+@keyframes forskoNavDropIn {
+  0%   { opacity: 0; transform: translateY(-28px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Full Left-to-Right Liquid Capsule */
 header.navbar.fors-u-nav .nav-container {
   pointer-events: auto;
   position: relative !important;
@@ -278,9 +311,28 @@ header.navbar.fors-u-nav .nav-container {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  transition:
+    height 0.5s var(--fk-nav-elastic),
+    padding 0.5s var(--fk-nav-elastic),
+    transform 0.5s var(--fk-nav-spring) !important;
+  will-change: transform;
 }
 
-/* Layer 1: Transparent Liquid Glass Surface (Auto syncs with active theme!) */
+header.navbar.fors-u-nav.scrolled .nav-container {
+  height: 72px !important;
+  padding: 0 26px !important;
+}
+
+header.navbar.fors-u-nav .nav-container:hover {
+  transform: translateY(-2px) scale(1.005);
+}
+
+header.navbar.fors-u-nav .nav-container:active {
+  transform: scale(0.992);
+  transition: transform 0.09s ease-out !important;
+}
+
+/* Layer 1: Water-Clear Liquid Glass Core + Live Specular Catchlight + Sweep */
 .fors-u-nav .nav-container::before {
   content: "";
   position: absolute;
@@ -289,71 +341,109 @@ header.navbar.fors-u-nav .nav-container {
   z-index: 0;
   pointer-events: none;
 
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(var(--fk-accent2-rgb), 0.09) 38%,
-    rgba(15, 23, 42, 0.28) 72%,
-    rgba(var(--fk-accent-rgb), 0.11) 100%
-  );
-  -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.12);
-  backdrop-filter: blur(22px) saturate(195%) brightness(1.12);
+  background-image:
+    radial-gradient(
+      360px circle at var(--fk-mx, 30%) var(--fk-my, 15%),
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(var(--fk-accent2-rgb), 0.16) 36%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.03) 38%,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 34%,
+      rgba(255, 255, 255, 0.22) 48%,
+      rgba(var(--fk-accent2-rgb), 0.22) 53%,
+      transparent 66%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(var(--fk-bg-rgb), 0.12) 55%,
+      rgba(var(--fk-accent-rgb), 0.09) 100%
+    );
 
-  border: 1px solid rgba(var(--fk-accent2-rgb), 0.36);
+  background-size: 100% 100%, 100% 100%, 240% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 150% 0, 0 0;
+  animation: forskoNavSweep 6s ease-in-out infinite;
+
+  -webkit-backdrop-filter: blur(10px) saturate(225%) contrast(1.06) brightness(1.12);
+  backdrop-filter: blur(10px) saturate(225%) contrast(1.06) brightness(1.12);
 
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.35),
-    0 0 24px rgba(var(--fk-accent-rgb), 0.2),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
-    inset 0 -2px 10px rgba(var(--fk-accent2-rgb), 0.22),
-    inset 0 0 20px rgba(255, 255, 255, 0.04);
+    0 20px 46px rgba(0, 0, 0, 0.42),
+    0 0 32px rgba(var(--fk-accent-rgb), 0.24),
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.72),
+    inset 0 12px 24px rgba(255, 255, 255, 0.08),
+    inset 0 -3px 14px rgba(var(--fk-accent2-rgb), 0.36),
+    inset 5px 0 16px rgba(var(--fk-accent2-rgb), 0.15),
+    inset -5px 0 16px rgba(var(--fk-accent-rgb), 0.15);
 
-  transition: all 0.3s ease;
+  transition: box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+/* Real Optical Glass Pixel Bending (Activates with Navbar JS SVG Filter on Chromium) */
+html.fk-liquid-ready .fors-u-nav .nav-container::before {
+  -webkit-backdrop-filter: url(#fk-liquid-refract) blur(4px) saturate(225%) contrast(1.07) brightness(1.14);
+  backdrop-filter: url(#fk-liquid-refract) blur(4px) saturate(225%) contrast(1.07) brightness(1.14);
 }
 
 .fors-u-nav.scrolled .nav-container::before {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.10) 0%,
-    rgba(var(--fk-accent2-rgb), 0.11) 38%,
-    rgba(11, 17, 32, 0.45) 72%,
-    rgba(var(--fk-accent-rgb), 0.14) 100%
-  );
-  border-color: rgba(var(--fk-accent2-rgb), 0.5);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.5),
-    0 0 32px rgba(var(--fk-accent-rgb), 0.28),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5),
-    inset 0 -2px 12px rgba(var(--fk-accent2-rgb), 0.28);
+    0 24px 54px rgba(0, 0, 0, 0.56),
+    0 0 40px rgba(var(--fk-accent-rgb), 0.34),
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.68),
+    inset 0 -3px 16px rgba(var(--fk-accent2-rgb), 0.44);
 }
 
-.fors-u-nav .nav-container:hover::before {
-  border-color: rgba(var(--fk-accent2-rgb), 0.62);
+@keyframes forskoNavSweep {
+  0%, 48% { background-position: 0 0, 0 0, 150% 0, 0 0; }
+  100%    { background-position: 0 0, 0 0, -100% 0, 0 0; }
 }
 
-/* Layer 2: Flowing Glass Reflection Sweep */
+/* Layer 2: 1.5px Chromatic Prism Edge Rim */
 .fors-u-nav .nav-container::after {
   content: "";
   position: absolute;
   inset: 0;
+  padding: 1.5px;
   border-radius: 999px;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 34%,
-    rgba(255, 255, 255, 0.16) 47%,
-    rgba(var(--fk-accent2-rgb), 0.18) 52%,
-    transparent 66%
-  );
-  background-size: 240% 100%;
-  background-position: 150% 0;
-  animation: forskoNavSweep 6.5s ease-in-out infinite;
+
+  background:
+    radial-gradient(
+      260px circle at var(--fk-mx, 30%) var(--fk-my, 15%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(var(--fk-accent2-rgb), 0.9) 35%,
+      transparent 75%
+    ),
+    conic-gradient(
+      from var(--fk-rim-angle),
+      rgba(255, 255, 255, 0.85) 0deg,
+      rgba(var(--fk-accent2-rgb), 0.78) 60deg,
+      rgba(255, 255, 255, 0.14) 140deg,
+      rgba(var(--fk-accent-rgb), 0.68) 220deg,
+      rgba(255, 255, 255, 0.18) 300deg,
+      rgba(255, 255, 255, 0.85) 360deg
+    );
+
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  animation: forskoRimOrbit 8s linear infinite;
 }
 
-@keyframes forskoNavSweep {
-  0%, 48% { background-position: 150% 0; }
-  100%    { background-position: -100% 0; }
+@keyframes forskoRimOrbit {
+  0%   { --fk-rim-angle: 0deg; }
+  100% { --fk-rim-angle: 360deg; }
 }
 
 .fors-u-nav .logo,
@@ -362,10 +452,40 @@ header.navbar.fors-u-nav .nav-container {
   z-index: 2;
 }
 
+/* Rubber Physics Variables for Navbar Controls */
+.fors-u-nav .nav-link,
+.fors-u-nav .logo,
+.fors-u-nav .hamburger {
+  --fk-tx: 0px;
+  --fk-ty: 0px;
+  --fk-sx: 1;
+  --fk-sy: 1;
+  transform: translate3d(var(--fk-tx), var(--fk-ty), 0) scale(var(--fk-sx), var(--fk-sy)) !important;
+  transition:
+    transform 0.58s var(--fk-nav-spring),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    color 0.25s ease,
+    box-shadow 0.32s ease !important;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .fors-u-nav .logo {
   display: flex;
   align-items: center;
   text-decoration: none;
+}
+
+.fors-u-nav .logo:hover {
+  --fk-sx: 1.06;
+  --fk-sy: 1.06;
+}
+
+.fors-u-nav .logo:active {
+  --fk-sx: 1.06;
+  --fk-sy: 0.88;
+  transition: transform 0.08s ease-out !important;
 }
 
 .fors-u-nav .logo-image {
@@ -376,32 +496,63 @@ header.navbar.fors-u-nav .nav-container {
 
 .fors-u-nav .hamburger {
   display: none;
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
 }
 
-/* Desktop Links */
+.fors-u-nav .hamburger:hover {
+  --fk-sx: 1.08;
+  --fk-sy: 1.08;
+  background: rgba(var(--fk-accent2-rgb), 0.22);
+}
+
+.fors-u-nav .hamburger:active {
+  --fk-sx: 1.08;
+  --fk-sy: 0.84;
+  transition: transform 0.08s ease-out !important;
+}
+
+/* Active Drag / Pull & Press States (JS Powered) */
+.fors-u-nav .fk-rubber-pulling {
+  transition:
+    transform 0.09s cubic-bezier(0.2, 0, 0, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+.fors-u-nav .fk-rubber-pressed {
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* Desktop Links (3D Liquid Gel Pills + ColorOS 17 Bounce) */
 @media (min-width: 769px) {
   .fors-u-nav .nav-menu {
     position: relative;
     z-index: 2;
     display: flex !important;
     align-items: center;
-    gap: 10px !important;
+    gap: 8px !important;
   }
 
   .fors-u-nav .nav-link {
     font-size: 0.95rem !important;
     font-weight: 500;
-    padding: 9px 15px !important;
+    padding: 9px 16px !important;
     border-radius: 999px !important;
-    color: #e2e8f0 !important;
+    color: #f1f5f9 !important;
     text-decoration: none;
     position: relative;
-    transition: all 0.25s ease !important;
+    border: 1px solid transparent;
   }
 
   .fors-u-nav .nav-link::after {
@@ -409,31 +560,62 @@ header.navbar.fors-u-nav .nav-container {
     position: absolute;
     bottom: 4px !important;
     left: 50% !important;
-    transform: translateX(-50%);
-    width: 0%;
-    height: 2px !important;
+    transform: translateX(-50%) scaleX(0);
+    width: 46% !important;
+    height: 2.5px !important;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--fk-accent-2), var(--fk-accent)) !important;
-    box-shadow: 0 0 8px rgba(var(--fk-accent2-rgb), 0.8);
-    transition: width 0.25s ease;
+    background: linear-gradient(90deg, #ffffff, var(--fk-accent-2)) !important;
+    box-shadow: 0 0 12px rgba(var(--fk-accent2-rgb), 0.95);
+    transition: transform 0.48s var(--fk-nav-spring) !important;
   }
 
   .fors-u-nav .nav-link:hover::after,
   .fors-u-nav .nav-link.active::after {
-    width: 48% !important;
+    transform: translateX(-50%) scaleX(1) !important;
   }
 
-  .fors-u-nav .nav-link:hover,
+  .fors-u-nav .nav-link:hover {
+    color: #ffffff !important;
+    --fk-ty: -3px;
+    --fk-sx: 1.07;
+    --fk-sy: 1.05;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(var(--fk-accent2-rgb), 0.14) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.34);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
+      inset 0 -1.5px 6px rgba(var(--fk-accent2-rgb), 0.24),
+      0 10px 24px rgba(var(--fk-accent-rgb), 0.3);
+  }
+
   .fors-u-nav .nav-link.active {
     color: #ffffff !important;
-    background: rgba(var(--fk-accent2-rgb), 0.16);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(var(--fk-accent2-rgb), 0.22) 100%
+    );
+    border-color: rgba(var(--fk-accent2-rgb), 0.5);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 0 16px rgba(var(--fk-accent-rgb), 0.24);
+      inset 0 2px 1px rgba(255, 255, 255, 0.62),
+      inset 0 -2px 8px rgba(var(--fk-accent-rgb), 0.25),
+      0 6px 20px rgba(var(--fk-accent-rgb), 0.32);
+  }
+
+  .fors-u-nav .nav-link:active {
+    --fk-ty: 1.5px;
+    --fk-sx: 1.07;
+    --fk-sy: 0.87;
+    transition: transform 0.08s ease-out !important;
   }
 }
 
-/* Mobile Responsive Capsule + Floating Glass Drawer */
+/* Mobile Responsive Capsule + Staggered Bouncy Liquid Glass Drawer */
 @media (max-width: 768px) {
   html body .hero,
   html body .page-hero,
@@ -447,49 +629,121 @@ header.navbar.fors-u-nav .nav-container {
     right: 8px !important;
   }
 
+  header.navbar.fors-u-nav.scrolled {
+    top: 8px !important;
+    left: 14px !important;
+    right: 14px !important;
+  }
+
   header.navbar.fors-u-nav .nav-container {
-    height: 80px !important;
+    height: 78px !important;
     padding: 0 18px !important;
   }
 
+  header.navbar.fors-u-nav.scrolled .nav-container {
+    height: 70px !important;
+    padding: 0 16px !important;
+  }
+
   .fors-u-nav .hamburger {
-    display: block !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
   }
 
   .fors-u-nav .nav-menu {
     position: fixed !important;
-    top: 96px !important;
-    left: -110% !important;
+    top: 94px !important;
+    left: 8px !important;
     width: calc(100% - 16px) !important;
-    margin-left: 8px;
-    height: calc(100vh - 108px) !important;
+    height: calc(100vh - 106px) !important;
     display: flex !important;
     flex-direction: column !important;
-    padding: 32px 24px !important;
-    gap: 16px !important;
-    border-radius: 24px !important;
-    background: rgba(11, 17, 32, 0.85) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
-    backdrop-filter: blur(26px) saturate(190%) !important;
-    border: 1px solid rgba(var(--fk-accent2-rgb), 0.32) !important;
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75) !important;
-    transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    padding: 26px 20px !important;
+    gap: 12px !important;
+    border-radius: 30px !important;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(var(--fk-bg-rgb), 0.68) 55%,
+      rgba(var(--fk-accent-rgb), 0.16) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(225%) contrast(1.06) !important;
+    backdrop-filter: blur(26px) saturate(225%) contrast(1.06) !important;
+    border: 1px solid rgba(var(--fk-accent2-rgb), 0.48) !important;
+    box-shadow:
+      0 28px 60px rgba(0, 0, 0, 0.74),
+      inset 0 2px 1.5px rgba(255, 255, 255, 0.52),
+      inset 0 -3px 16px rgba(var(--fk-accent2-rgb), 0.24) !important;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-106%) scale(0.92);
+    transition:
+      transform 0.54s var(--fk-nav-elastic),
+      opacity 0.28s ease !important;
     z-index: 10001 !important;
   }
 
   .fors-u-nav .nav-menu.active {
-    left: 0 !important;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
   }
 
   .fors-u-nav .nav-link {
     font-size: 1.05rem !important;
-    padding: 10px 16px !important;
+    padding: 13px 18px !important;
     color: #e2e8f0 !important;
-    border-radius: 12px !important;
+    border-radius: 18px !important;
+    border: 1px solid transparent;
+    opacity: 0;
+    --fk-tx: -24px;
+    --fk-sx: 0.95;
+    --fk-sy: 0.95;
+  }
+
+  .fors-u-nav .nav-menu.active .nav-link {
+    opacity: 1;
+    --fk-tx: 0px;
+    --fk-sx: 1;
+    --fk-sy: 1;
+  }
+
+  .fors-u-nav .nav-menu.active .nav-link:nth-child(1) { transition-delay: 0.05s; }
+  .fors-u-nav .nav-menu.active .nav-link:nth-child(2) { transition-delay: 0.1s; }
+  .fors-u-nav .nav-menu.active .nav-link:nth-child(3) { transition-delay: 0.15s; }
+  .fors-u-nav .nav-menu.active .nav-link:nth-child(4) { transition-delay: 0.2s; }
+  .fors-u-nav .nav-menu.active .nav-link:nth-child(5) { transition-delay: 0.25s; }
+  .fors-u-nav .nav-menu.active .nav-link:nth-child(6) { transition-delay: 0.3s; }
+  .fors-u-nav .nav-menu.active .nav-link:nth-child(7) { transition-delay: 0.35s; }
+
+  .fors-u-nav .nav-link:active {
+    --fk-sx: 1.04;
+    --fk-sy: 0.9;
+    transition: transform 0.08s ease-out !important;
   }
 
   .fors-u-nav .nav-link.active {
-    background: rgba(var(--fk-accent2-rgb), 0.16);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(var(--fk-accent2-rgb), 0.22) 100%
+    );
+    border-color: rgba(var(--fk-accent2-rgb), 0.45);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+      0 6px 18px rgba(var(--fk-accent-rgb), 0.22);
     color: #ffffff !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header.navbar.fors-u-nav,
+  header.navbar.fors-u-nav *,
+  header.navbar.fors-u-nav *::before,
+  header.navbar.fors-u-nav *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
