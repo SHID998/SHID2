@@ -1,0 +1,306 @@
+/* ==========================================================================
+   FORSKO UNIVERSAL AGENTIC LIQUID GLASS ENGINE (DROP-IN CSS)
+   Works on ANY webpage (Dark or Light) + Compatible with Forsko Theme Engine
+   ========================================================================== */
+
+@property --fk-rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
+:root {
+  /* Fallback colors (Agar kisi page par Theme Engine CSS nahi bhi hai) */
+  --fk-bg-rgb: 11, 17, 32;
+  --fk-accent: #3b82f6;
+  --fk-accent-2: #38bdf8;
+  --fk-accent-rgb: 59, 130, 246;
+  --fk-accent2-rgb: 56, 189, 248;
+
+  /* ColorOS 17 Spring Curves */
+  --fk-spring: cubic-bezier(0.22, 1.62, 0.36, 1);
+  --fk-elastic: cubic-bezier(0.22, 1.45, 0.36, 1);
+
+  /* Adaptive Glass Tokens (Dark Mode Default) */
+  --fk-glass-bg: rgba(var(--fk-bg-rgb), 0.34);
+  --fk-glass-edge: rgba(255, 255, 255, 0.22);
+  --fk-glass-shine: rgba(255, 255, 255, 0.55);
+  --fk-glass-glare: rgba(255, 255, 255, 0.16);
+  --fk-glass-shadow: rgba(0, 0, 0, 0.38);
+}
+
+/* Auto Light-Mode Adaptation (JS automatically adds .fk-lg-light if page is bright) */
+html.fk-lg-light {
+  --fk-glass-bg: rgba(255, 255, 255, 0.48);
+  --fk-glass-edge: rgba(255, 255, 255, 0.72);
+  --fk-glass-shine: rgba(255, 255, 255, 0.92);
+  --fk-glass-glare: rgba(255, 255, 255, 0.45);
+  --fk-glass-shadow: rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================================================
+   1. UNIVERSAL GLASS CARDS, PANELS & MODALS (.fk-lg-surface)
+   ========================================================================== */
+.fk-lg-surface {
+  position: relative;
+  background-color: var(--fk-glass-bg) !important;
+  background-image:
+    radial-gradient(
+      280px circle at var(--fk-mx, 50%) var(--fk-my, 0%),
+      var(--fk-glass-glare),
+      rgba(var(--fk-accent2-rgb), 0.08) 42%,
+      transparent 75%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.01) 48%,
+      rgba(var(--fk-accent-rgb), 0.05) 100%
+    ) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(210%) contrast(1.04) brightness(1.06) !important;
+  backdrop-filter: blur(14px) saturate(210%) contrast(1.04) brightness(1.06) !important;
+  border: 1px solid var(--fk-glass-edge) !important;
+  box-shadow:
+    0 14px 36px var(--fk-glass-shadow),
+    inset 0 1.5px 1.5px var(--fk-glass-shine),
+    inset 0 -2px 10px rgba(var(--fk-accent2-rgb), 0.16) !important;
+
+  --fk-tx: 0px;
+  --fk-ty: 0px;
+  --fk-sx: 1;
+  --fk-sy: 1;
+  --fk-rx: 0deg;
+  --fk-ry: 0deg;
+  transform:
+    perspective(900px)
+    translate3d(var(--fk-tx), var(--fk-ty), 0)
+    rotateX(var(--fk-rx))
+    rotateY(var(--fk-ry))
+    scale(var(--fk-sx), var(--fk-sy));
+  transition:
+    transform 0.6s var(--fk-spring),
+    border-color 0.3s ease,
+    box-shadow 0.38s ease !important;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fk-lg-surface:hover {
+  --fk-ty: -5px;
+  --fk-sx: 1.016;
+  --fk-sy: 1.016;
+  border-color: rgba(var(--fk-accent2-rgb), 0.58) !important;
+  box-shadow:
+    0 22px 48px var(--fk-glass-shadow),
+    0 0 30px rgba(var(--fk-accent-rgb), 0.26),
+    inset 0 2px 2px var(--fk-glass-shine),
+    inset 0 -2px 14px rgba(var(--fk-accent2-rgb), 0.28) !important;
+}
+
+.fk-lg-surface:active {
+  --fk-ty: -1px;
+  --fk-sx: 1.012;
+  --fk-sy: 0.97;
+  transition: transform 0.08s ease-out !important;
+}
+
+/* ==========================================================================
+   2. UNIVERSAL RUBBER-STRETCH BUTTONS, LINKS & BADGES (.fk-lg-rubber)
+   ========================================================================== */
+.fk-lg-rubber {
+  --fk-tx: 0px;
+  --fk-ty: 0px;
+  --fk-sx: 1;
+  --fk-sy: 1;
+  transform: translate3d(var(--fk-tx), var(--fk-ty), 0) scale(var(--fk-sx), var(--fk-sy)) !important;
+  transition:
+    transform 0.58s var(--fk-spring),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    filter 0.25s ease !important;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fk-lg-rubber:hover {
+  --fk-ty: -2.5px;
+  --fk-sx: 1.055;
+  --fk-sy: 1.045;
+  filter: brightness(1.07);
+}
+
+.fk-lg-rubber:active {
+  --fk-ty: 1.5px;
+  --fk-sx: 1.07;
+  --fk-sy: 0.87;
+  transition: transform 0.08s ease-out !important;
+}
+
+.fk-rubber-pulling {
+  transition:
+    transform 0.09s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+.fk-rubber-pressed {
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* ==========================================================================
+   3. UNIVERSAL LIQUID GLASS INPUTS & SEARCH BARS (.fk-lg-input)
+   ========================================================================== */
+.fk-lg-input {
+  background: rgba(255, 255, 255, 0.07) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(190%) !important;
+  backdrop-filter: blur(14px) saturate(190%) !important;
+  border: 1px solid var(--fk-glass-edge) !important;
+  box-shadow:
+    inset 0 1.5px 1px var(--fk-glass-shine),
+    0 8px 22px var(--fk-glass-shadow) !important;
+  transition:
+    transform 0.45s var(--fk-spring),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease !important;
+}
+
+.fk-lg-input:focus {
+  outline: none;
+  transform: scale(1.015);
+  border-color: rgba(var(--fk-accent2-rgb), 0.75) !important;
+  box-shadow:
+    inset 0 1.5px 1px var(--fk-glass-shine),
+    0 0 24px rgba(var(--fk-accent-rgb), 0.28) !important;
+}
+
+/* ==========================================================================
+   4. UNIVERSAL FLOATING LIQUID NAVBAR (.fk-lg-nav + .fk-lg-nav-core)
+   ========================================================================== */
+.fk-lg-nav {
+  transition:
+    top 0.55s var(--fk-elastic),
+    left 0.55s var(--fk-elastic),
+    right 0.55s var(--fk-elastic) !important;
+}
+
+.fk-lg-nav-core {
+  position: relative;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.45s var(--fk-spring) !important;
+  will-change: transform;
+}
+
+.fk-lg-nav-core:hover {
+  transform: translateY(-1.5px) scale(1.004);
+}
+
+.fk-lg-nav-core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      360px circle at var(--fk-mx, 30%) var(--fk-my, 15%),
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(var(--fk-accent2-rgb), 0.16) 36%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.03) 38%,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 34%,
+      rgba(255, 255, 255, 0.22) 48%,
+      rgba(var(--fk-accent2-rgb), 0.22) 53%,
+      transparent 66%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(var(--fk-bg-rgb), 0.14) 55%,
+      rgba(var(--fk-accent-rgb), 0.1) 100%
+    );
+  background-size: 100% 100%, 100% 100%, 240% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 150% 0, 0 0;
+  animation: fkUniversalSweep 6s ease-in-out infinite;
+
+  -webkit-backdrop-filter: blur(10px) saturate(225%) contrast(1.06) brightness(1.1);
+  backdrop-filter: blur(10px) saturate(225%) contrast(1.06) brightness(1.1);
+
+  box-shadow:
+    0 20px 46px var(--fk-glass-shadow),
+    0 0 32px rgba(var(--fk-accent-rgb), 0.24),
+    inset 0 2.5px 2px var(--fk-glass-shine),
+    inset 0 -3px 14px rgba(var(--fk-accent2-rgb), 0.34);
+}
+
+html.fk-liquid-ready .fk-lg-nav-core::before {
+  -webkit-backdrop-filter: url(#fk-liquid-refract) blur(4px) saturate(225%) contrast(1.07) brightness(1.12);
+  backdrop-filter: url(#fk-liquid-refract) blur(4px) saturate(225%) contrast(1.07) brightness(1.12);
+}
+
+.fk-lg-nav-core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      260px circle at var(--fk-mx, 30%) var(--fk-my, 15%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(var(--fk-accent2-rgb), 0.88) 35%,
+      transparent 75%
+    ),
+    conic-gradient(
+      from var(--fk-rim-angle),
+      rgba(255, 255, 255, 0.82) 0deg,
+      rgba(var(--fk-accent2-rgb), 0.78) 60deg,
+      rgba(255, 255, 255, 0.14) 140deg,
+      rgba(var(--fk-accent-rgb), 0.65) 220deg,
+      rgba(255, 255, 255, 0.18) 300deg,
+      rgba(255, 255, 255, 0.82) 360deg
+    );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: fkUniversalRim 8s linear infinite;
+}
+
+.fk-lg-nav-core > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes fkUniversalSweep {
+  0%, 48% { background-position: 0 0, 0 0, 150% 0, 0 0; }
+  100%    { background-position: 0 0, 0 0, -100% 0, 0 0; }
+}
+
+@keyframes fkUniversalRim {
+  0%   { --fk-rim-angle: 0deg; }
+  100% { --fk-rim-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-lg-surface, .fk-lg-rubber, .fk-lg-input, .fk-lg-nav-core,
+  .fk-lg-nav-core::before, .fk-lg-nav-core::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
